@@ -42,10 +42,13 @@ async function printSecretMessage(docUrl) {
       grid[y][x] = char;
     }
 
-    // 5. Print the grid line by line from highest y down to 0
-        for (let y = maxY; y >= 0; y--) {
-        console.log(grid[y].join(''));
+    // 5. Print the grid line by line
+    // Note: Standard Cartesian grids have y=0 at the bottom. 
+    // If your message appears upside down, use `grid.reverse()` before printing.
+    for (const row of grid.reverse()) {
+        console.log(row.join(''));
     }
+
 
   } catch (error) {
     console.error('Failed to decode message:', error.message);
