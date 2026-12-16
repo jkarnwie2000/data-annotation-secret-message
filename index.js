@@ -3,7 +3,7 @@ import * as cheerio from 'cheerio';
 async function printSecretMessage(docUrl) {
   try {
     // 1. Fetch the HTML content of the Google Doc
-    const response = await fetch('https://docs.google.com/document/d/e/2PACX-1vTMOmshQe8YvaRXi6gEPKKlsC6UpFJSMAk4mQjLm_u1gmHdVVTaeh7nBNFBRlui0sTZ-snGwZM4DBCT/pub');
+    const response = await fetch(docUrl);
     if (!response.ok) {
       throw new Error(`HTTP error! Status: ${response.status}`);
     }
@@ -12,21 +12,24 @@ async function printSecretMessage(docUrl) {
     // 2. Load HTML into Cheerio and extract table rows
     const $ = cheerio.load(html);
     const points = [];
-    let maxX = 0;
     let maxY = 0;
+    let maxX = 0;
 
     // Skip the first row (header) using .slice(1)
     $('table tr').slice(1).each((_, row) => {
       const cells = $(row).find('td');
       if (cells.length >= 3) {
-        const x = parseInt($(cells[0]).text().trim(), 10);
-        const char = $(cells[1]).text().trim();
         const y = parseInt($(cells[2]).text().trim(), 10);
+        const char = $(cells[1]).text().trim();
+        const x = parseInt($(cells[0]).text().trim(), 10);
+        
+        
+
 
         if (!isNaN(x) && !isNaN(y)) {
-          points.push({ x, y, char });
-          if (x > maxX) maxX = x;
+          points.push({ y, x, char });
           if (y > maxY) maxY = y;
+          if (x > maxX) maxX = x;
         }
       }
     });
